@@ -8,3 +8,28 @@ spring:
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       properties:
         spring.json.add.type.headers: false
+#  cloud:
+#    function:
+#      definition:uppercase
+#    function.web.path: /uppercase
+  cloud:
+    function:
+      definition: sendRiderLocation
+    stream:
+      function:
+        definition: sendRiderLocation
+      bindings:
+        sendRiderLocation-out-0:
+          destination: my-topic-new
+          content-type: application/json
+      poller:
+        fixed-delay: 5000
+      kafka:
+        bindings:
+          sendRiderLocation-out-0:
+            producer:
+              use-native-encoding: true
+        binder:
+          brokers: localhost:9092
+          producer-properties:
+            spring.json.add.type.headers: false
