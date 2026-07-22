@@ -12,10 +12,15 @@ spring:
   cloud:
     stream:
       function:
-        definition: processRiderLocation
+        definition: processRiderLocation;processRiderStatus
+      stream:
+        function:
+          definition: processRiderLocation;processRiderStatus
       bindings:
         processRiderLocation-in-0:
-          destination: my-topic-new
+          destination: my-topic
+        processRiderStatus-in-0:
+          destination: new-topic
       kafka:
         bindings:
           processRiderLocation-in-0:
